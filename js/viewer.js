@@ -7,6 +7,58 @@ const tooltip = document.querySelector("#hover-tooltip");
 const HOVER_OPACITY_THRESHOLD = 0.10;
 const segmentOpacities = {};
 
+function getHoverStructure(event) {
+  const sceneSymbol = Object.getOwnPropertySymbols(viewer)
+    .find(symbol => symbol.description === "scene");
+
+  const hierarchySymbol = Object.getOwnPropertySymbols(viewer.model)
+    .find(symbol => symbol.description === "hierarchy");
+
+  const scene = viewer[sceneSymbol];
+  const hierarchy = viewer.model[hierarchySymbol];
+
+  // Convert mouse coordinates into normalized device coordinates.
+  const rect = viewer.getBoundingClientRect();
+
+  const point = {
+    x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
+    y: 1 - ((event.clientY - rect.top) / rect.height) * 2
+  };
+
+  // Find the intersection with each individual structure.
+  const hits = hierarchy.map(node => {
+    node.mesh.userData.noHit = false;
+
+    return {
+      name: node.name,
+      intersection: scene.hitFromPoint(point, node.mesh)
+    };
+  });
+
+  // Ignore structures below the opacity threshold.
+  const eligibleHits = hits.filter(({ name, intersection }) =>
+    intersection &&
+    (segmentOpacities[name] ?? 1) > HOVER_OPACITY_THRESHOLD
+  );
+
+  if (eligibleHits.length === 0) {
+    return null;
+  }
+
+  // Give lesions priority over the kidney.
+  const priority = {
+    Cystic: 0,
+    Solid: 0,
+    Kidney: 1
+  };
+
+  eligibleHits.sort((a, b) =>
+    (priority[a.name] ?? 1) - (priority[b.name] ?? 1) ||
+    a.intersection.distance - b.intersection.distance
+  );
+
+  return eligibleHits[0].name;
+}
 let orientationReady = false;
 let syncingCamera = false;
 let mainCameraReady = false;
@@ -32,41 +84,20 @@ viewer.addEventListener("load", () => {
     Object.getPrototypeOf(viewer.model)
   ));
 });
+
 viewer.addEventListener("pointermove", (event) => {
-  const rect = viewer.getBoundingClientRect();
+  const name = getHoverStructure(event);
 
-  // // Convert mouse coordinates to coordinates within the viewer.
-  // const x = event.clientX - rect.left;
-  // const y = event.clientY - rect.top;
-
-  // Identify the material underneath the mouse.
-  const material = viewer.materialFromPoint(
-  event.clientX,
-  event.clientY
-);
-    // Ignore structures that are effectively invisible.
-  if (
-    material &&
-    (segmentOpacities[material.name] ?? 1) <= HOVER_OPACITY_THRESHOLD
-  ) {
+  if (!name) {
     tooltip.hidden = true;
     return;
   }
-  
-    if (!material) {
-      tooltip.hidden = true;
-      return;
-    }
 
-  // Find the patient-friendly label.
-  const name = material.name;
   const displayName = LABELS[name] || name;
 
-  // Display the tooltip.
   tooltip.textContent = displayName;
   tooltip.hidden = false;
 
-  // Position it next to the mouse.
   tooltip.style.left = `${event.clientX + 12}px`;
   tooltip.style.top = `${event.clientY + 12}px`;
 });
