@@ -6,6 +6,20 @@ const orientationViewer = document.querySelector("#orientation-viewer");
 const tooltip = document.querySelector("#hover-tooltip");
 const HOVER_OPACITY_THRESHOLD = 0.10;
 const segmentOpacities = {};
+const languageSelect = document.querySelector("#language-select");
+
+function getInitialLanguage() {
+  const params = new URLSearchParams(window.location.search);
+  const requestedLanguage = params.get("lang");
+
+  if (requestedLanguage && translations[requestedLanguage]) {
+    return requestedLanguage;
+  }
+
+  return "en";
+}
+
+let currentLanguage = getInitialLanguage();
 
 function getHoverStructure(event) {
   const sceneSymbol = Object.getOwnPropertySymbols(viewer)
