@@ -39,6 +39,12 @@ languageSelect.value = currentLanguage;
 languageSelect.addEventListener("change", () => {
   setLanguage(languageSelect.value);
 });
+updateTranslations();
+
+function getTranslatedLabel(name) {
+  const key = name.toLowerCase();
+  return translations[currentLanguage][key] || name;
+}
 
 function updateTranslations() {
   const language = translations[currentLanguage];
@@ -138,7 +144,7 @@ viewer.addEventListener("pointermove", (event) => {
     return;
   }
 
-  const displayName = LABELS[name] || name;
+  const displayName = getTranslatedLabel(name);;
 
   tooltip.textContent = displayName;
   tooltip.hidden = false;
@@ -219,6 +225,7 @@ function createSegmentControl(material) {
   swatch.style.backgroundColor = initialColor;
 
   const nameText = document.createElement("span");
+  nameText.dataset.i18n = name.toLowerCase();
   nameText.textContent = displayName;
 
   label.append(swatch, nameText);
