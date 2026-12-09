@@ -33,43 +33,39 @@
       interaction-prompt="auto">
     </model-viewer>
     <div id="hover-tooltip" role="tooltip" hidden></div>
-    <aside id="info-panel" aria-label="Model information">
-      <h2>3D Kidney Model</h2>
-      <p>
-        This is an example of a 3D model of a patient with kidney cancer. 
-      </p>
+   <aside id="info-panel" aria-label="Model information">
+  <h2 data-i18n="modelTitle">3D Kidney Model</h2>
 
-      <h3>Structures</h3>
-      <ul>
-        <li><strong>Kidney:</strong> The kidneys, two blood filtering organs located in your abdomen, near your back.</li>
-        <li><strong>Simple cyst:</strong> A fluid-filled cavity that is often benign.</li>
-        <li><strong>Suspected mass:</strong> An area within the kidney that is likely cancer and requires a doctor to make a decision about.</li>
-        <li><strong>Feeding vessels:</strong> Blood vessels carrying blood to the kidney.</li>
-        <li><strong>Draining vessels:</strong> Blood vessels carrying blood away from the kidney.</li>
-      </ul>
+  <p data-i18n="introduction">
+    This is an example of a 3D model of a patient with kidney cancer.
+  </p>
 
-      <h3>How to interact</h3>
-      <p>
-        Click and drag the kidney model to rotate it. Use your mouse wheel to zoom in and out.
-        Use the controls on the right to change the visibility and transparency
-        of the segmented structures.
-      </p>
+  <h3 data-i18n="structuresTitle">Structures</h3>
+  <ul>
+    <li><strong data-i18n="kidney">Kidney</strong>:
+      <span data-i18n="kidneyDescription">The kidneys, two blood filtering organs located in your abdomen, near your back.</span>
+    </li>
+    <li><strong data-i18n="cystic">Simple cyst</strong>:
+      <span data-i18n="cysticDescription">A fluid-filled cavity that is often benign.</span>
+    </li>
+    <li><strong data-i18n="solid">Suspected mass</strong>:
+      <span data-i18n="solidDescription">An area within the kidney that is likely cancer and requires a doctor to make a decision about.</span>
+    </li>
+    <li><strong data-i18n="artery">Feeding vessels</strong>:
+      <span data-i18n="arteryDescription">Blood vessels carrying blood to the kidney.</span>
+    </li>
+    <li><strong data-i18n="veins">Draining vessels</strong>:
+      <span data-i18n="veinsDescription">Blood vessels carrying blood away from the kidney.</span>
+    </li>
+  </ul>
 
-      <div class="orientation-guide">
-        <h3>Where am I looking?</h3>
-        <model-viewer
-          id="orientation-viewer"
-          src="models/figure_with_kidneys.glb"
-          alt="3D human body showing kidney locations"
-          camera-target="auto auto auto"
-          camera-orbit="0deg 75deg auto"
-          field-of-view="35deg"
-          environment-image="neutral"
-          exposure="1"
-          interaction-prompt="none">
-        </model-viewer>
-        <p>Rotate the main model to explore the viewing direction.</p>
-      </div>
+  <h3 data-i18n="interactionTitle">How to interact</h3>
+  <p data-i18n="interactionDescription">
+    Click and drag the kidney model to rotate it. Use your mouse wheel to zoom in and out.
+    Use the controls on the right to change the visibility and transparency
+    of the segmented structures.
+  </p>
+</aside>
     </aside>
 
     <aside id="panel" aria-label="Segmentation controls">
