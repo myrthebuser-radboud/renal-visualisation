@@ -21,6 +21,37 @@ function getInitialLanguage() {
 
 let currentLanguage = getInitialLanguage();
 
+function setLanguage(language) {
+  if (!translations[language]) return;
+
+  currentLanguage = language;
+
+  const url = new URL(window.location);
+  url.searchParams.set("lang", language);
+
+  window.history.replaceState({}, "", url);
+
+  updateTranslations();
+}
+
+languageSelect.value = currentLanguage;
+
+languageSelect.addEventListener("change", () => {
+  setLanguage(languageSelect.value);
+});
+
+function updateTranslations() {
+  const language = translations[currentLanguage];
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+
+    if (language[key] !== undefined) {
+      element.textContent = language[key];
+    }
+  });
+}
+
 function getHoverStructure(event) {
   const sceneSymbol = Object.getOwnPropertySymbols(viewer)
     .find(symbol => symbol.description === "scene");
