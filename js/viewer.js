@@ -199,7 +199,7 @@ function setMaterialOpacity(material, opacity) {
 
 function createSegmentControl(material) {
   const name = material.name || "Unnamed segmentation";
-  const displayName = LABELS[name] || name;
+  const displayName = getTranslatedLabel(name);
   const initialColor = COLORS[name] || "#888888";
 
   const initialFactor = Array.from(
