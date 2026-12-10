@@ -159,6 +159,7 @@ viewer.addEventListener("pointerleave", () => {
 
 
 function syncOrientationView() {
+  console.log("Camera ready:", mainCameraReady, orientationReady);
   if (!mainCameraReady || !orientationReady || syncingCamera) return;
 
   syncingCamera = true;
@@ -179,9 +180,13 @@ orientationViewer.addEventListener("load", () => {
   orientationReady = true;
   syncOrientationView();
 });
+orientationViewer.addEventListener("error", (event) => {
+  console.error("Orientation model error:", event);
+});
+
+console.log("Orientation source:", orientationViewer.src);
 
 viewer.addEventListener("camera-change", () => {
-  console.log("Main camera moved");
   syncOrientationView();
 });
 
