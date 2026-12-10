@@ -1,7 +1,7 @@
 const translations = {
   en: {
     warning: "⚠️ Example Data — Not For Clinical Use!",
-
+    modelTitle: "3D Kidney Model",
     introduction: "This is an example of a 3D model of a patient with kidney cancer.",
     structuresTitle: "Structures",
     kidney: "Kidney",
@@ -30,7 +30,7 @@ const translations = {
 
   de: {
     warning: "⚠️ Beispieldaten - Nicht für klinische Zwecke bestimmt!",
-
+    modelTitle: "3D-Niere Modell",
     introduction: "Dies ist ein Beispiel für ein 3D-Modell eines Patienten mit Nierenkrebs.",
     structuresTitle: "Strukturen",
     kidney: "Niere",
@@ -55,5 +55,102 @@ const translations = {
     labelsSubtitle: "Sichtbarkeit und Transparenz anpassen",
     orientationGuide: "Wohin schaue ich?",
     orientationInstruction: "Drehen Sie das Hauptmodell, um die Blickrichtung zu erkunden."
-  }
+  },
+
+fr: {
+  warning: "⚠️ Données d'exemple — Ne pas utiliser à des fins cliniques !",
+
+  introduction: "Il s'agit d'un exemple de modèle 3D représentant un patient atteint d'un cancer du rein.",
+  modelTitle: "3D rein représentant",
+  structuresTitle: "Structures",
+  kidney: "Rein",
+  kidneyDescription: "Les reins sont deux organes chargés de filtrer le sang, situés dans l'abdomen, près du dos.",
+  cystic: "Kyste simple",
+  cysticDescription: "Cavité remplie de liquide, souvent bénigne.",
+  solid: "Masse suspecte",
+  solidDescription: "Zone au sein du rein susceptible d’être cancéreuse et nécessitant l’avis d’un médecin.",
+  artery: "Vaisseaux d’apport",
+  arteryDescription: "Vaisseaux sanguins acheminant le sang vers le rein.",
+  veins: "Vaisseaux de drainage",
+  veinsDescription: "Vaisseaux sanguins évacuant le sang du rein.",
+
+  interactionTitle: "Comment interagir",
+  interactionDescription: "Cliquez et faites glisser le modèle de rein pour le faire pivoter. Utilisez la molette de votre souris pour zoomer et dézoomer. Utilisez les commandes situées à droite pour modifier la visibilité et la transparence des structures segmentées.",
+
+  Kidney: "Rein",
+  Cystic: "Kyste simple",
+  Solid: "Masse suspecte",
+  Artery: "Vaisseaux sanguins afférents",
+  Veins: "Vaisseaux sanguins efférents",
+
+  labelsTitle: "Étiquettes",
+  labelsSubtitle: "Régler la visibilité et la transparence",
+  orientationGuide: "Où est-ce que je regarde ?",
+  orientationInstruction: "Faites pivoter le modèle principal pour explorer la direction d’observation.",
+  show: "Afficher"
+},
+
+el: {
+  warning: "⚠️ Παραδείγματα δεδομένων — Δεν προορίζονται για κλινική χρήση!",
+  modelTitle: "3D Νεφρός",
+  introduction: "Αυτό είναι ένα παράδειγμα τρισδιάστατου μοντέλου ασθενούς με καρκίνο του νεφρού.",
+  structuresTitle: "Δομές",
+  kidney: "Νεφρός",
+  kidneyDescription: "Οι νεφροί είναι δύο όργανα που φιλτράρουν το αίμα και βρίσκονται στην κοιλιακή χώρα, κοντά στην πλάτη.",
+  cystic: "Απλή κύστη",
+  cysticDescription: "Μια κοιλότητα γεμάτη με υγρό που είναι συχνά καλοήθης.",
+  solid: "Ύποπτη μάζα",
+  solidDescription: "Μια περιοχή εντός του νεφρού που πιθανώς αποτελεί καρκίνο και απαιτεί την κρίση ενός γιατρού.",
+  artery: "Τροφοδοτικά αγγεία",
+  arteryDescription: "Αγγεία που μεταφέρουν αίμα προς τον νεφρό.",
+  veins: "Αποχετευτικά αγγεία",
+  veinsDescription: "Αγγεία που απομακρύνουν το αίμα από τον νεφρό.",
+
+  interactionTitle: "Πώς να αλληλεπιδράσετε",
+  interactionDescription: "Κάντε κλικ και σύρετε το μοντέλο του νεφρού για να το περιστρέψετε. Χρησιμοποιήστε τον τροχό του ποντικιού σας για μεγέθυνση και σμίκρυνση. Χρησιμοποιήστε τα στοιχεία ελέγχου στα δεξιά για να αλλάξετε την ορατότητα και τη διαφάνεια των τμηματοποιημένων δομών.",
+
+  Kidney: "Νεφρό",
+  Cystic: "Απλή κύστη",
+  Solid: "Ύποπτη μάζα",
+  Artery: "Αιμοφόρα αγγεία τροφοδοσίας",
+  Veins: "Αιμοφόρα αγγεία αποστράγγισης",
+
+  labelsTitle: "Ετικέτες",
+  labelsSubtitle: "Ρύθμιση ορατότητας και διαφάνειας",
+  orientationGuide: "Πού κοιτάζω;",
+  orientationInstruction: "Περιστρέψτε το κύριο μοντέλο για να εξερευνήσετε την κατεύθυνση θέασης.",
+  show: "Εμφάνιση"
+},
+
+it: {
+  warning: "⚠️ Dati di esempio — Non destinati all’uso clinico!",
+  modelTitle: "Modello 3D",
+  introduction: "Questo è un esempio di modello 3D di un paziente affetto da tumore al rene.",
+  structuresTitle: "Strutture",
+  kidney: "Rene",
+  kidneyDescription: "I reni sono due organi che filtrano il sangue situati nell’addome, vicino alla schiena.",
+  cystic: "Cisti semplice",
+  cysticDescription: "Una cavità piena di liquido, spesso benigna.",
+  solid: "Massa sospetta",
+  solidDescription: "Un’area all’interno del rene che potrebbe essere cancerosa e che richiede una valutazione medica.",
+  artery: "Vasi afferenti",
+  arteryDescription: "Vasi sanguigni che trasportano il sangue verso il rene.",
+  veins: "Vasi efferenti",
+  veinsDescription: "Vasi sanguigni che trasportano il sangue lontano dal rene.",
+
+  interactionTitle: "Come interagire",
+  interactionDescription: "Clicca e trascina il modello del rene per ruotarlo. Usa la rotellina del mouse per ingrandire e rimpicciolire. Utilizza i controlli sulla destra per modificare la visibilità e la trasparenza delle strutture segmentate.",
+
+  Kidney: "Rene",
+  Cystic: "Cisti semplice",
+  Solid: "Massa sospetta",
+  Artery: "Vasi sanguigni afferenti",
+  Veins: "Vasi sanguigni efferenti",
+
+  labelsTitle: "Etichette",
+  labelsSubtitle: "Regola visibilità e trasparenza",
+  orientationGuide: "Dove sto guardando?",
+  orientationInstruction: "Ruota il modello principale per esplorare la direzione di visualizzazione.",
+  show: "Mostra"
+}
 };
