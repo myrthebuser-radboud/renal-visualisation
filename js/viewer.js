@@ -1,3 +1,4 @@
+// Initialise constants
 const viewer = document.querySelector("#viewer");
 const controls = document.querySelector("#controls");
 const status = document.querySelector("#status");
@@ -8,6 +9,7 @@ const HOVER_OPACITY_THRESHOLD = 0.10;
 const segmentOpacities = {};
 const languageSelect = document.querySelector("#language-select");
 
+// Set inital language to English if not specified in URL
 function getInitialLanguage() {
   const params = new URLSearchParams(window.location.search);
   const requestedLanguage = params.get("lang");
@@ -21,6 +23,7 @@ function getInitialLanguage() {
 
 let currentLanguage = getInitialLanguage();
 
+// Set current language
 function setLanguage(language) {
   if (!translations[language]) return;
 
@@ -36,11 +39,13 @@ function setLanguage(language) {
 
 languageSelect.value = currentLanguage;
 
+// Dropdown menu functionality
 languageSelect.addEventListener("change", () => {
   setLanguage(languageSelect.value);
 });
 updateTranslations();
 
+//Translate labels
 function getTranslatedLabel(name) {
   const key = name.toLowerCase();
   return translations[currentLanguage][key] || name;
@@ -58,6 +63,7 @@ function updateTranslations() {
   });
 }
 
+//Functionality for 'hover-over' labels
 function getHoverStructure(event) {
   const sceneSymbol = Object.getOwnPropertySymbols(viewer)
     .find(symbol => symbol.description === "scene");
@@ -157,7 +163,7 @@ viewer.addEventListener("pointerleave", () => {
   tooltip.hidden = true;
 });
 
-
+//Sync the orientation viewer with the current view
 function syncOrientationView() {
   console.log("Camera ready:", mainCameraReady, orientationReady);
   if (!mainCameraReady || !orientationReady || syncingCamera) return;
@@ -273,10 +279,15 @@ function createSegmentControl(material) {
     setMaterialOpacity(material, segmentOpacities[name]);
     value.textContent = `${slider.value}%`;
   }
-  slider.addEventListener("input", updateOpacity);
+  slider.addEventListener("input", () => {
+    visible = Number(slider.value) > 0;
+    checkbox.checked = visible;
+    updateOpacity();
+  });
 
   checkbox.addEventListener("change", () => {
     visible = checkbox.checked;
+    slider.value = visible ? "100" : "0";
     updateOpacity();
   });
 
@@ -304,11 +315,6 @@ viewer.addEventListener("load", () => {
   }
 
   status.textContent = "";
-
-  // viewer.cameraTarget = "191.11328125m 215.234375m 133.5m";
-  // viewer.cameraOrbit =
-  //   "0.029856741164000212rad 2.662640764083959rad 496.52395340944577m";
-  // viewer.fieldOfView = "30deg";
 
   requestAnimationFrame(() => {
     mainCameraReady = true;

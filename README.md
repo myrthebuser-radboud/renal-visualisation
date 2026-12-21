@@ -18,7 +18,7 @@ The application displays 3D models exported in the GLB format, allowing users to
 
 ## Running the Visualisation
 
-The application is a static website can be accessed through GitHub Pages:
+The application is a static website that can be accessed through GitHub Pages:
 
 [Open Renal Visualisation](https://myrthebuser-radboud.github.io/renal-visualisation/)
 
