@@ -170,8 +170,6 @@ h1 {
   position: fixed;
   top: 80px;
   width: 260px;
-  max-height: calc(100vh - 100px);
-  overflow-y: auto;
   box-sizing: border-box;
   padding: 18px;
   background: rgba(255, 255, 255, 0.96);
@@ -182,20 +180,62 @@ h1 {
   z-index: 2;
 }
 
-/* Information on the left */
+/* Left information panel */
 #info-panel {
   left: 20px;
+  bottom: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  min-height: 0;
+  padding: 15px;
 }
 
-/* Legend and controls on the right */
-#panel {
-  right: 20px;
+/* Scrollable explanatory content */
+.info-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
+/* Orientation guide stays visible */
+.orientation-guide {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f3f5f7;
+  text-align: center;
+}
+
+.orientation-guide h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  color: #111827;
+}
+
+#orientation-viewer {
+  display: block;
+  width: 100%;
+  height: 130px;
+  background: transparent;
+  --poster-color: transparent;
+}
+
+.orientation-guide p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Information panel typography */
 #info-panel h2,
 #info-panel h3 {
   color: #111827;
-  margin-top: 0;
 }
 
 #info-panel h2 {
@@ -218,74 +258,124 @@ h1 {
   padding-left: 18px;
 }
 
-/* Stack panels on smaller screens */
+/* Right segmentation controls */
+#panel {
+  right: 20px;
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+}
+
+/* Shorter screens */
+@media (max-height: 800px) {
+  #orientation-viewer {
+    height: 100px;
+  }
+}
+
+@media (max-height: 650px) {
+  #orientation-viewer {
+    height: 80px;
+  }
+
+  .orientation-guide {
+    margin-top: 5px;
+    padding: 6px;
+  }
+}
+
+/* Smaller screens */
 @media (max-width: 760px) {
-  #info-panel,
-  #panel {
-    position: absolute;
+  #info-panel {
+    top: 76px;
+    bottom: calc(42dvh + 24px);
     left: 12px;
     right: 12px;
     width: auto;
-    max-height: none;
-  }
-
-  #info-panel {
-    top: 76px;
   }
 
   #panel {
     top: auto;
     bottom: 12px;
-    max-height: 42vh;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 42dvh;
+  }
+}
+/* Standard laptop screens */
+@media (min-height: 768px) {
+  #info-panel {
+    padding: 12px;
+  }
+
+  #info-panel h2 {
+    font-size: 16px;
+  }
+
+  #info-panel h3 {
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+
+  #info-panel p,
+  #info-panel li {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  #info-panel ul {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
+  .orientation-guide {
+    padding: 8px;
+    margin-top: 6px;
+  }
+
+  #orientation-viewer {
+    height: 110px;
   }
 }
 
+/* Compact laptop screens */
+@media (min-height: 650px) and (max-height: 767px) {
+  #info-panel {
+    padding: 10px;
+  }
 
-.orientation-guide {
-  margin-top: 16px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #f3f5f7;
-  text-align: center;
+  #info-panel h3 {
+    margin-top: 8px;
+  }
+
+  .orientation-guide {
+    padding: 6px;
+  }
+
+  #orientation-viewer {
+    height: 75px;
+  }
 }
 
-.orientation-guide h3 {
-  margin: 0 0 8px;
-  font-size: 15px;
-  color: #111827;
-}
-
-#orientation-viewer {
-  display: block;
-  width: 100%;
-  height: 220px;
-  background: transparent;
-  --poster-color: transparent;
-}
-
-.orientation-guide p {
-  margin: 8px 0 0;
-  color: #64748b;
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-
+/* Hover tooltip */
 #hover-tooltip {
   position: fixed;
   z-index: 1000;
   pointer-events: none;
 
-  padding: 8px 12px;
-  background: rgba(30, 30, 30, 0.9);
-  color: white;
+  padding: 7px 11px;
+  background: rgba(17, 24, 39, 0.92);
+  color: #ffffff;
 
-  font-size: 14px;
-  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+
   white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
+/* Hide tooltip when not hovering */
 #hover-tooltip[hidden] {
   display: none;
 }
-

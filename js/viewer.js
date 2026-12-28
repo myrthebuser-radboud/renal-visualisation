@@ -9,7 +9,7 @@ const HOVER_OPACITY_THRESHOLD = 0.10;
 const segmentOpacities = {};
 const languageSelect = document.querySelector("#language-select");
 
-// Set inital language to English if not specified in URL
+// Language functionality
 function getInitialLanguage() {
   const params = new URLSearchParams(window.location.search);
   const requestedLanguage = params.get("lang");
@@ -23,7 +23,6 @@ function getInitialLanguage() {
 
 let currentLanguage = getInitialLanguage();
 
-// Set current language
 function setLanguage(language) {
   if (!translations[language]) return;
 
@@ -31,7 +30,6 @@ function setLanguage(language) {
 
   const url = new URL(window.location);
   url.searchParams.set("lang", language);
-
   window.history.replaceState({}, "", url);
 
   updateTranslations();
@@ -39,13 +37,12 @@ function setLanguage(language) {
 
 languageSelect.value = currentLanguage;
 
-// Dropdown menu functionality
 languageSelect.addEventListener("change", () => {
   setLanguage(languageSelect.value);
 });
+
 updateTranslations();
 
-//Translate labels
 function getTranslatedLabel(name) {
   const key = name.toLowerCase();
   return translations[currentLanguage][key] || name;
@@ -63,18 +60,25 @@ function updateTranslations() {
   });
 }
 
-//Functionality for 'hover-over' labels
+// Hover detection
 function getHoverStructure(event) {
+  if (!viewer.model) return null;
+
   const sceneSymbol = Object.getOwnPropertySymbols(viewer)
     .find(symbol => symbol.description === "scene");
 
   const hierarchySymbol = Object.getOwnPropertySymbols(viewer.model)
     .find(symbol => symbol.description === "hierarchy");
 
+  if (!sceneSymbol || !hierarchySymbol) return null;
+
   const scene = viewer[sceneSymbol];
   const hierarchy = viewer.model[hierarchySymbol];
 
-  // Convert mouse coordinates into normalized device coordinates.
+  if (!scene || !hierarchy || typeof scene.hitFromPoint !== "function") {
+    return null;
+  }
+
   const rect = viewer.getBoundingClientRect();
 
   const point = {
@@ -82,7 +86,6 @@ function getHoverStructure(event) {
     y: 1 - ((event.clientY - rect.top) / rect.height) * 2
   };
 
-  // Find the intersection with each individual structure.
   const hits = hierarchy.map(node => {
     node.mesh.userData.noHit = false;
 
@@ -92,20 +95,15 @@ function getHoverStructure(event) {
     };
   });
 
-  // Ignore structures below the opacity threshold.
   const eligibleHits = hits.filter(({ name, intersection }) =>
     intersection &&
     (segmentOpacities[name] ?? 1) > HOVER_OPACITY_THRESHOLD
   );
 
-  if (eligibleHits.length === 0) {
-    return null;
-  }
+  if (eligibleHits.length === 0) return null;
 
-  // Give lesions priority over the kidney.
   const priority = {
-    Cystic: 0,
-    Solid: 0,
+    Lesion: 0,
     Kidney: 1
   };
 
@@ -116,43 +114,24 @@ function getHoverStructure(event) {
 
   return eligibleHits[0].name;
 }
+
+// Orientation state
 let orientationReady = false;
 let syncingCamera = false;
 let mainCameraReady = false;
 
-const COLORS = {
-  Kidney: "#be6955",
-  Cystic: "#ccff66",
-  Solid: "#33cc33",
-  Artery: "#dc3c3c",
-  Veins: "#4664dc",
-};
-
-const LABELS = {
-  Kidney: "Kidney",
-  Cystic: "Simple cyst",
-  Solid: "Suspicious mass",
-  Artery: "Feeding blood vessels",
-  Veins: "Draining blood vessels",
-};
-viewer.addEventListener("load", () => {
-  console.log("Model:", viewer.model);
-  console.log("Model methods:", Object.getOwnPropertyNames(
-    Object.getPrototypeOf(viewer.model)
-  ));
-});
-
-viewer.addEventListener("pointermove", (event) => {
+// Hover tooltip events
+viewer.addEventListener("pointermove", event => {
   const name = getHoverStructure(event);
+
+  console.log("Hover result:", name);
 
   if (!name) {
     tooltip.hidden = true;
     return;
   }
 
-  const displayName = getTranslatedLabel(name);;
-
-  tooltip.textContent = displayName;
+  tooltip.textContent = getTranslatedLabel(name);
   tooltip.hidden = false;
 
   tooltip.style.left = `${event.clientX + 12}px`;
@@ -163,9 +142,8 @@ viewer.addEventListener("pointerleave", () => {
   tooltip.hidden = true;
 });
 
-//Sync the orientation viewer with the current view
+// Orientation synchronisation
 function syncOrientationView() {
-  console.log("Camera ready:", mainCameraReady, orientationReady);
   if (!mainCameraReady || !orientationReady || syncingCamera) return;
 
   syncingCamera = true;
@@ -175,27 +153,70 @@ function syncOrientationView() {
     const guideOrbit = orientationViewer.getCameraOrbit();
 
     orientationViewer.cameraOrbit =
-      `${mainOrbit.theta}rad ${mainOrbit.phi - 0.0}rad ${guideOrbit.radius}m`;
+      `${mainOrbit.theta}rad ${mainOrbit.phi}rad ${guideOrbit.radius}m`;
   } finally {
     syncingCamera = false;
   }
 }
 
+viewer.addEventListener("load", () => {
+  console.log("Viewer:", viewer);
 
-orientationViewer.addEventListener("load", () => {
-  orientationReady = true;
-  syncOrientationView();
+  if (!viewer.model) {
+    console.error("Model is not available yet.");
+    return;
+  }
+
+  console.log(
+    "Viewer symbols:",
+    Object.getOwnPropertySymbols(viewer).map(s => s.description)
+  );
+
+  console.log(
+    "Model symbols:",
+    Object.getOwnPropertySymbols(viewer.model).map(s => s.description)
+  );
+  const sceneSymbol = Object.getOwnPropertySymbols(viewer)
+  .find(symbol => symbol.description === "scene");
+
+  console.log("Scene symbol found:", !!sceneSymbol);
+  console.log("Scene object:", sceneSymbol ? viewer[sceneSymbol] : null);
+  console.log(
+    "Hierarchy:",
+    viewer.model[Object.getOwnPropertySymbols(viewer.model)
+      .find(symbol => symbol.description === "hierarchy")]
+);
+const scene = viewer[sceneSymbol];
+
+console.log(
+  "hitFromPoint:",
+  typeof scene.hitFromPoint
+);
+
+const hierarchy = viewer.model[
+  Object.getOwnPropertySymbols(viewer.model)
+    .find(s => s.description === "hierarchy")
+];
+
+console.log(
+  "Hierarchy details:",
+  hierarchy.map(node => ({
+    name: node.name,
+    hasMesh: !!node.mesh,
+    hasUserData: !!node.mesh?.userData
+  }))
+);
 });
-orientationViewer.addEventListener("error", (event) => {
+
+orientationViewer.addEventListener("error", event => {
   console.error("Orientation model error:", event);
 });
-
-console.log("Orientation source:", orientationViewer.src);
 
 viewer.addEventListener("camera-change", () => {
   syncOrientationView();
 });
 
+// Material opacity
 function setMaterialOpacity(material, opacity) {
   const pbr = material.pbrMetallicRoughness;
   const color = Array.from(pbr.baseColorFactor);
@@ -204,18 +225,23 @@ function setMaterialOpacity(material, opacity) {
     color[0],
     color[1],
     color[2],
-    opacity,
+    opacity
   ]);
 }
 
+// Segmentation controls
 function createSegmentControl(material) {
   const name = material.name || "Unnamed segmentation";
   const displayName = getTranslatedLabel(name);
-  const initialColor = COLORS[name] || "#888888";
 
   const initialFactor = Array.from(
     material.pbrMetallicRoughness.baseColorFactor
   );
+
+  const initialColor =
+    `rgb(${Math.round(initialFactor[0] * 255)},
+        ${Math.round(initialFactor[1] * 255)},
+        ${Math.round(initialFactor[2] * 255)})`;
 
   const initialOpacity =
     name === "Kidney" ? 0.4 : (initialFactor[3] ?? 1);
@@ -273,12 +299,13 @@ function createSegmentControl(material) {
 
   function updateOpacity() {
     const opacity = Number(slider.value) / 100;
-  
+
     segmentOpacities[name] = visible ? opacity : 0;
-  
+
     setMaterialOpacity(material, segmentOpacities[name]);
     value.textContent = `${slider.value}%`;
   }
+
   slider.addEventListener("input", () => {
     visible = Number(slider.value) > 0;
     checkbox.checked = visible;
@@ -299,6 +326,7 @@ function createSegmentControl(material) {
   return row;
 }
 
+// Main model loading
 viewer.addEventListener("load", () => {
   controls.replaceChildren();
 
@@ -322,9 +350,39 @@ viewer.addEventListener("load", () => {
   });
 });
 
-viewer.addEventListener("error", (event) => {
+// Model loading errors
+viewer.addEventListener("error", event => {
   console.error("Model loading error:", event);
+
   status.textContent =
     "Could not load the 3D model. Check the model file path and browser console.";
 });
 
+viewer.addEventListener("click", event => {
+  const sceneSymbol = Object.getOwnPropertySymbols(viewer)
+    .find(s => s.description === "scene");
+
+  const hierarchySymbol = Object.getOwnPropertySymbols(viewer.model)
+    .find(s => s.description === "hierarchy");
+
+  const scene = viewer[sceneSymbol];
+  const hierarchy = viewer.model[hierarchySymbol];
+
+  const rect = viewer.getBoundingClientRect();
+
+  const point = {
+    x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
+    y: 1 - ((event.clientY - rect.top) / rect.height) * 2
+  };
+
+  console.table(hierarchy.map(node => {
+    const hit = scene.hitFromPoint(point, node.mesh);
+
+    return {
+      name: node.name,
+      hasMesh: !!node.mesh,
+      hit: !!hit,
+      distance: hit?.distance
+    };
+  }));
+});
