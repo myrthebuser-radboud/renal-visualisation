@@ -124,7 +124,6 @@ let mainCameraReady = false;
 viewer.addEventListener("pointermove", event => {
   const name = getHoverStructure(event);
 
-  console.log("Hover result:", name);
 
   if (!name) {
     tooltip.hidden = true;
@@ -159,6 +158,26 @@ function syncOrientationView() {
   }
 }
 
+// Orientation viewer loading
+function markOrientationReady() {
+  if (orientationReady) return;
+
+  orientationReady = true;
+  console.log("Orientation model ready");
+  syncOrientationView();
+}
+
+orientationViewer.addEventListener("load", markOrientationReady);
+
+orientationViewer.addEventListener("error", event => {
+  console.error("Orientation model error:", event);
+});
+
+// Handle model already loaded
+if (orientationViewer.model) {
+  markOrientationReady();
+}
+
 viewer.addEventListener("load", () => {
   console.log("Viewer:", viewer);
 
@@ -179,13 +198,6 @@ viewer.addEventListener("load", () => {
   const sceneSymbol = Object.getOwnPropertySymbols(viewer)
   .find(symbol => symbol.description === "scene");
 
-  console.log("Scene symbol found:", !!sceneSymbol);
-  console.log("Scene object:", sceneSymbol ? viewer[sceneSymbol] : null);
-  console.log(
-    "Hierarchy:",
-    viewer.model[Object.getOwnPropertySymbols(viewer.model)
-      .find(symbol => symbol.description === "hierarchy")]
-);
 const scene = viewer[sceneSymbol];
 
 console.log(
@@ -208,9 +220,6 @@ console.log(
 );
 });
 
-orientationViewer.addEventListener("error", event => {
-  console.error("Orientation model error:", event);
-});
 
 viewer.addEventListener("camera-change", () => {
   syncOrientationView();
@@ -358,31 +367,3 @@ viewer.addEventListener("error", event => {
     "Could not load the 3D model. Check the model file path and browser console.";
 });
 
-viewer.addEventListener("click", event => {
-  const sceneSymbol = Object.getOwnPropertySymbols(viewer)
-    .find(s => s.description === "scene");
-
-  const hierarchySymbol = Object.getOwnPropertySymbols(viewer.model)
-    .find(s => s.description === "hierarchy");
-
-  const scene = viewer[sceneSymbol];
-  const hierarchy = viewer.model[hierarchySymbol];
-
-  const rect = viewer.getBoundingClientRect();
-
-  const point = {
-    x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
-    y: 1 - ((event.clientY - rect.top) / rect.height) * 2
-  };
-
-  console.table(hierarchy.map(node => {
-    const hit = scene.hitFromPoint(point, node.mesh);
-
-    return {
-      name: node.name,
-      hasMesh: !!node.mesh,
-      hit: !!hit,
-      distance: hit?.distance
-    };
-  }));
-});
